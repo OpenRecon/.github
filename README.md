@@ -1,4 +1,4 @@
-# Holo-Org/.github
+# OpenRecon/.github
 
 Shared GitHub Actions workflows, templates and planning conventions for the
 Holo-Org organisation.
