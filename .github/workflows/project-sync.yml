@@ -43,7 +43,7 @@ jobs:
           private-key: ${{ secrets.PLANNING_APP_PRIVATE_KEY }}
 
       - name: Sync the item to the board
-        uses: Holo-Org/.github/actions/project-sync@main
+        uses: OpenRecon/.github/actions/project-sync@main
         with:
           token: ${{ steps.token.outputs.token }}
           kind: ${{ inputs.kind != '' && inputs.kind || (github.event_name == 'issues' && 'issue' || 'pr') }}

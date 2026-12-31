@@ -75,7 +75,7 @@ on:
 
 jobs:
   merge:
-    uses: Holo-Org/.github/.github/workflows/merge.yml@main
+    uses: OpenRecon/.github/.github/workflows/merge.yml@main
     secrets: inherit
 ```
 
@@ -169,7 +169,7 @@ When the comment path is unavailable, pass a pull request number instead:
 ```yaml
 jobs:
   merge:
-    uses: Holo-Org/.github/.github/workflows/merge.yml@main
+    uses: OpenRecon/.github/.github/workflows/merge.yml@main
     with:
       pull-request: '53'
     secrets: inherit
@@ -185,7 +185,7 @@ yourself:
     client-id: ${{ vars.MERGE_APP_CLIENT_ID }}
     private-key: ${{ secrets.MERGE_APP_PRIVATE_KEY }}
 
-- uses: Holo-Org/.github/actions/merge@main
+- uses: OpenRecon/.github/actions/merge@main
   with:
     token: ${{ steps.token.outputs.token }}
     pull-request: '53'

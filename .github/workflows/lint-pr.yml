@@ -30,6 +30,6 @@ jobs:
       # and this repository's components over the API, so nothing needs
       # checking out here.
       - name: Check the pull request against the conventions
-        uses: Holo-Org/.github/actions/lint-pr@main
+        uses: OpenRecon/.github/actions/lint-pr@main
         with:
           pull-request: ${{ inputs.pull-request || github.event.pull_request.number }}

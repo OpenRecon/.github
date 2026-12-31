@@ -8,5 +8,5 @@ on:
 
 jobs:
   merge:
-    uses: Holo-Org/.github/.github/workflows/merge.yml@main
+    uses: OpenRecon/.github/.github/workflows/merge.yml@main
     secrets: inherit

@@ -306,8 +306,8 @@ check 'refs: every closing keyword GitHub reads, colons and case included' \
 	"$(issue_refs 'close #1, closes #2, Closed #3, fix #4, FIXES #5, fixed: #6,
 resolve #7, Resolves:#8 and part of #9')"
 
-check 'refs: another repository is its own issue' 'holo-org/area#12' \
-	"$(issue_refs 'Fixes Holo-Org/Area#12')"
+check 'refs: another repository is its own issue' 'openrecon/area#12' \
+	"$(issue_refs 'Fixes OpenRecon/Area#12')"
 
 check 'refs: the same issue twice is one' '#37' \
 	"$(issue_refs 'Closes #37, as the summary says: closes #37')"

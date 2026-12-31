@@ -6,4 +6,4 @@ on:
 
 jobs:
   lint:
-    uses: Holo-Org/.github/.github/workflows/lint-pr.yml@main
+    uses: OpenRecon/.github/.github/workflows/lint-pr.yml@main

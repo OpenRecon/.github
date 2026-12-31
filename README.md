@@ -1,7 +1,7 @@
 # OpenRecon/.github
 
 Shared GitHub Actions workflows, templates and planning conventions for the
-Holo-Org organisation.
+OpenRecon organisation.
 
 ## Contents
 
@@ -79,7 +79,7 @@ app itself and the permissions it needs.
 ## Reporting a vulnerability
 
 Report it privately, through
-[Report a vulnerability](https://github.com/Holo-Org/.github/security/advisories/new)
+[Report a vulnerability](https://github.com/OpenRecon/.github/security/advisories/new)
 on this repository's Security tab, which opens a draft advisory only the
 maintainers can read. Do not open a public issue or pull request about it. A
 flaw here can reach every repository that calls these workflows, and the

@@ -8,4 +8,4 @@ on:
 
 jobs:
   sync:
-    uses: Holo-Org/.github/.github/workflows/label-sync.yml@main
+    uses: OpenRecon/.github/.github/workflows/label-sync.yml@main

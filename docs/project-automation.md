@@ -23,8 +23,13 @@ an app, and it is not the one behind `/merge`.
 
 | App | Holds | Job |
 |---|---|---|
-| `holo-org-project-automation-bot` | Contents write, and read or write on pull requests, issues, checks, statuses and deployments. See [automation-bot.md](automation-bot.md) | `/merge` |
-| `holo-org-planning-bot` | Issues write, organisation projects read and write, no Contents | labels, fields, the board |
+| The automation app | Contents write, and read or write on pull requests, issues, checks, statuses and deployments. See [automation-bot.md](automation-bot.md) | `/merge` |
+| The planning app | Issues write, organisation projects read and write, no Contents | labels, fields, the board |
+
+Neither exists in OpenRecon yet. The planning app's client id goes in the
+`PLANNING_APP_CLIENT_ID` variable and its private key in the
+`PLANNING_APP_PRIVATE_KEY` secret. On the Free plan a private repository cannot
+read organisation variables or secrets, so set both on the repository itself.
 
 The merge app can write commits to a locked default branch. Giving that right to
 something whose job is moving cards would undo the reason its permission set is

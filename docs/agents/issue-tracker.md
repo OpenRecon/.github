@@ -5,7 +5,7 @@ the `gh` CLI. The model is in [../planning.md](../planning.md); this file is the
 operations.
 
 This repository has no `.git` directory, so `gh` cannot infer which repository
-it is in. Pass `--repo Holo-Org/<name>`, or export `GH_REPO`, on every call.
+it is in. Pass `--repo OpenRecon/<name>`, or export `GH_REPO`, on every call.
 
 The one rule to hold on to: a reported issue is a request and stays one.
 `Bug`, `Improvement`, `Build`, `Documentation` and `Question` are what people

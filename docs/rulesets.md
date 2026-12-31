@@ -4,9 +4,14 @@ Ready-to-apply ruleset definitions for repositories in this organisation, in
 [`../rulesets`](../rulesets). They encode one rule: everything reaches the
 default branch through a reviewed pull request, merged by the automation app.
 
-Organisation-level rulesets need a GitHub Team plan (`GET /orgs/Holo-Org/rulesets`
+Organisation-level rulesets need a GitHub Team plan (`GET /orgs/OpenRecon/rulesets`
 answers `403 Upgrade to GitHub Team`), so these are applied per repository. They
-work on the Free plan because the repositories here are public.
+work on the Free plan only on a public repository: a private one answers
+`403 Upgrade to GitHub Pro or make this repository public`.
+
+The `actor_id` values in these files, the team `19630618` and the app
+`2433939`, are Holo-Org's, where the files come from. Replace them with
+OpenRecon's before applying anything.
 
 | File | What it does | Apply it |
 |---|---|---|
@@ -40,7 +45,7 @@ The **CI check name** must match the check exactly as GitHub reports it, which
 for a workflow job is the job's display name:
 
 ```sh
-gh api "repos/Holo-Org/<repo>/commits/$(git rev-parse HEAD)/check-runs" \
+gh api "repos/OpenRecon/<repo>/commits/$(git rev-parse HEAD)/check-runs" \
   --jq '[.check_runs[].name]'
 ```
 
@@ -53,7 +58,7 @@ The **required reviewer team** is the project's own team, and the field wants it
 numeric id, not its slug:
 
 ```sh
-gh api orgs/Holo-Org/teams --jq '.[] | {id, slug}'
+gh api orgs/OpenRecon/teams --jq '.[] | {id, slug}'
 ```
 
 Leaving a placeholder in gets you a `422` that does not say which one:
@@ -69,7 +74,7 @@ silently instead, and simply never passes.
 Then post each file:
 
 ```sh
-gh api -X POST repos/Holo-Org/<repo>/rulesets --input rulesets/review.json
+gh api -X POST repos/OpenRecon/<repo>/rulesets --input rulesets/review.json
 ```
 
 The web interface also offers **Settings → Rules → New ruleset → Import a
@@ -132,7 +137,7 @@ Two ways out, in order of preference:
    the bypass list intact:
 
    ```sh
-   gh api -X PUT repos/Holo-Org/<repo>/rulesets/<id> -f enforcement=disabled
+   gh api -X PUT repos/OpenRecon/<repo>/rulesets/<id> -f enforcement=disabled
    ```
 
 2. Add yourself to its bypass list temporarily. Remember to take yourself out
