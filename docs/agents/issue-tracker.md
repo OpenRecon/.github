@@ -8,9 +8,9 @@ This repository has no `.git` directory, so `gh` cannot infer which repository
 it is in. Pass `--repo Holo-Org/<name>`, or export `GH_REPO`, on every call.
 
 The one rule to hold on to: a reported issue is a request and stays one.
-`Bug`, `Improvement`, `Build`, `Documentation` and `Question` are what people
-report; `Agile` is work the maintainers scheduled. Never retype a report to
-schedule it. Create `Agile` sub-issues under it.
+`Bug`, `Feature` and `Question` are what people report; `Agile` is work the
+maintainers scheduled. Never retype a report to schedule it. Create `Agile`
+sub-issues under it. `Task` is GitHub's default type and is not used.
 
 ## Operations
 

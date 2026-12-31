@@ -1,13 +1,15 @@
-name: Improvement
-description: It works, but it should be better.
-type: Improvement
+name: Feature request
+description: Something new, or something that works but should be better.
+type: Feature
 labels: ["acting: maintainer"]
 body:
   - type: textarea
     id: today
     attributes:
       label: How it behaves today
-      description: What the current behaviour is, and where it falls short.
+      description: >-
+        What the current behaviour is, and where it falls short. For something
+        new, what you do instead today.
     validations:
       required: true
 
@@ -17,16 +19,17 @@ body:
       label: What better looks like
       description: >-
         The outcome, not the implementation. How anyone could tell afterwards
-        that it had improved.
+        that it had changed.
     validations:
       required: true
 
   - type: dropdown
     id: category
     attributes:
-      label: What kind of improvement
-      description: This sets the issue's Category field.
+      label: What kind of change
+      description: It helps triage, and sets no field.
       options:
+        - "New capability: something it cannot do yet"
         - "Performance: slower, heavier or less efficient than it could be"
         - "Compatibility: differs across platforms, versions or configurations"
         - "UI / UX: visual, interaction, layout or usability"
@@ -36,6 +39,7 @@ body:
         - "Build: the tools used to build and work on the project"
         - "Dependencies: make use of something a dependency now offers"
         - "Tests: unit, integration, end-to-end, contract or fuzz"
+        - "Documentation: missing, or correct but hard to follow"
     validations:
       required: true
 
