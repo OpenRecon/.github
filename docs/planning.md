@@ -98,11 +98,14 @@ A milestone's due date is the real deadline. Target dates are the interim dates
 you set yourself to arrive there in time, so an issue targeted after its
 milestone's due date is a contradiction, and the lint says so.
 
-`Start date` and `End date` belong to the board, not to the issue. They are
-filled in for you, the first time work begins and the first time it ends, and
-they record what happened, not what anyone decided. That is why they sit with
-`Status` and not among the issue's own fields. The Roadmap view shows what was
-planned against them; the Timeline shows what happened.
+`Start date` is the issue field for when work should begin, set by hand like the
+target date; together they are what the Roadmap view draws.
+
+`Started` and `Ended` belong to the board, not to the issue. They are filled in
+for you, the first time work begins and the first time it ends, and they record
+what happened, not what anyone decided. That is why they sit with `Status` and
+not among the issue's own fields. The Roadmap view shows what was planned; the
+Timeline, drawn from these two, shows what happened.
 
 A milestone title begins with its kind, because the two fail in opposite
 directions:
@@ -149,9 +152,9 @@ board is set up by hand, with the `Status` options below.
 
 Its fields split along one line: what a person decides lives on the issue, what
 the automation observes lives on the board. So `Priority`, `Effort`,
-`Target date` and `Hierarchy` are organisation issue fields, visible and
-filterable on the issue itself, while `Status`, `Start date` and `End date`
-belong to the project, because nothing sets them by hand.
+`Start date`, `Target date` and `Hierarchy` are organisation issue fields,
+visible and filterable on the issue itself, while `Status`, `Started` and
+`Ended` belong to the project, because nothing sets them by hand.
 
 What is on it: `Agile` issues, nothing from the inbox, and pull requests, which
 is why half the `Status` options are about review.
@@ -177,8 +180,8 @@ How, and what is not wired up yet, is in
 
 | Set by you | Set for you |
 |---|---|
-| Issue type, and the fields it pins | `Start date` and `End date` |
-| `Priority`, `Effort`, `Target date` | `Hierarchy`, from the template's title prefix |
+| Issue type, and the fields it pins | `Started` and `Ended` |
+| `Priority`, `Effort`, `Start date`, `Target date` | `Hierarchy`, from the template's title prefix |
 | Milestone | Every `Status` on the board |
 | Dependencies and sub-issues | Board membership |
 | `acting:`, whenever you hand the issue on | |
