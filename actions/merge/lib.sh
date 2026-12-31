@@ -127,7 +127,7 @@ coauthors() {
 # and the heading this looks for.
 lint_report() {
 	jq -r '
-		map(select(.body | startswith("<!-- holo-org: pull-request-lint -->")))
+		map(select(.body | startswith("<!-- openrecon: pull-request-lint -->")))
 		| map(select(.body | test("### Conventions: [0-9]+ to fix")))
 		| .[0].html_url // ""' <<<"$1"
 }

@@ -13,7 +13,7 @@ colon.
 | `wontfix` | *(no label)* | Close with `--reason 'not planned'`. The board shows it as `Cancelled`. |
 
 ```bash
-gh issue edit 12 --repo Holo-Org/R-Type --add-label 'acting: agent'
+gh issue edit 12 --repo OpenRecon/Granyt --add-label 'acting: agent'
 ```
 
 ## Rules

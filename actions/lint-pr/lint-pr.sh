@@ -32,7 +32,7 @@ blockers_of() {
 root="$GITHUB_ACTION_PATH/../.."
 conventions="$root/planning/conventions.yml"
 shared_labels="$root/planning/labels.yml"
-marker='<!-- holo-org: pull-request-lint -->'
+marker='<!-- openrecon: pull-request-lint -->'
 
 for f in "$conventions" "$shared_labels"; do
 	[ -f "$f" ] || {
@@ -188,7 +188,7 @@ trap 'rm -f "$own" "$report"' EXIT
 		done
 	fi
 	printf 'The conventions are in '
-	printf '[CONTRIBUTING.md](https://github.com/Holo-Org/.github/blob/main/CONTRIBUTING.md).\n'
+	printf '[CONTRIBUTING.md](https://github.com/OpenRecon/.github/blob/main/CONTRIBUTING.md).\n'
 	printf '\n<sub>Edited in place on every push.</sub>\n'
 } >"$report"
 

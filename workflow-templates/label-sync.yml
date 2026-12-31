@@ -8,4 +8,9 @@ on:
 
 jobs:
   sync:
-    uses: Holo-Org/.github/.github/workflows/label-sync.yml@main
+    # A called workflow can only narrow the token it is given, and the default
+    # token is read-only, so the caller grants what the sync needs.
+    permissions:
+      contents: read
+      issues: write
+    uses: OpenRecon/.github/.github/workflows/label-sync.yml@main

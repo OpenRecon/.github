@@ -22,7 +22,7 @@ The forms in the New issue menu set the type for you, so use them instead of a
 blank issue. From the command line, pass it:
 
 ```bash
-gh issue create --repo Holo-Org/<repo> --type Bug --title '…'
+gh issue create --repo OpenRecon/<repo> --type Bug --title '…'
 ```
 
 The Initiative, Epic, Feature, Story and Task templates are the maintainers'

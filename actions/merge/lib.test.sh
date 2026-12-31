@@ -264,12 +264,12 @@ check 'stack: nothing is above the top' '' "$(layer_above "$heads" 42)"
 comments=$(
 	cat <<'JSON'
 [ { "html_url": "u1", "body": "### Conventions: 2 to fix, quoted by a person" },
-  { "html_url": "u2", "body": "<!-- holo-org: pull-request-lint -->\n### Conventions: 2 to fix\n\n- the title" } ]
+  { "html_url": "u2", "body": "<!-- openrecon: pull-request-lint -->\n### Conventions: 2 to fix\n\n- the title" } ]
 JSON
 )
 check 'report: the lint comment is found by its marker' u2 "$(lint_report "$comments")"
 check 'report: a clear lint has nothing to point at' '' \
-	"$(lint_report '[{ "html_url": "u2", "body": "<!-- holo-org: pull-request-lint -->\n### Conventions: all clear" }]')"
+	"$(lint_report '[{ "html_url": "u2", "body": "<!-- openrecon: pull-request-lint -->\n### Conventions: all clear" }]')"
 check 'report: no comments means no link' '' "$(lint_report '[]')"
 
 # --- the asynchronous result --------------------------------------------

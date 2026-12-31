@@ -21,7 +21,7 @@ on:
 
 jobs:
   sync:
-    uses: Holo-Org/.github/.github/workflows/project-sync.yml@main
+    uses: OpenRecon/.github/.github/workflows/project-sync.yml@main
     with:
       kind: ${{ inputs.kind || '' }}
       number: ${{ inputs.number || '' }}

@@ -1,15 +1,19 @@
 # The organisation's automation app
 
-`holo-org-project-automation-bot` is a GitHub App owned by `Holo-Org` and
-installed on every repository in it. Workflows use it instead of
-`GITHUB_TOKEN` when an action must be attributed to the organisation rather
-than to a workflow run, or when its effects must trigger further workflows.
+The automation app is a GitHub App owned by the organisation and installed on
+every repository in it. Workflows use it instead of `GITHUB_TOKEN` when an
+action must be attributed to the organisation rather than to a workflow run, or
+when its effects must trigger further workflows.
+
+OpenRecon has not created it yet. This design comes from Holo-Org, and the
+identifiers quoted further down, `2433939` among them, are those of Holo-Org's
+app: replace them with the new app's once it exists.
 
 | | |
 |---|---|
-| App ID | `2433939`, as the organisation variable `MERGE_APP_ID` |
-| Client ID | `Iv23lis6ybqptYTV2fPa`, as the organisation variable `MERGE_APP_CLIENT_ID` |
-| Installation ID | `98599516` (organisation-wide, all repositories) |
+| App ID | Not created yet; the organisation variable `MERGE_APP_ID` |
+| Client ID | Not created yet; the organisation variable `MERGE_APP_CLIENT_ID` |
+| Installation ID | Not created yet (organisation-wide, all repositories) |
 | Private key | The organisation secret `MERGE_APP_PRIVATE_KEY` |
 
 The two identifiers are **variables**, not secrets: both are readable from

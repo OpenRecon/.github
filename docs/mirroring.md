@@ -26,7 +26,7 @@ already used as a deploy key elsewhere cannot be reused here.
 ### 2. Create the key
 
 ```sh
-ssh-keygen -t ed25519 -C "holo-org mirror" -N "" -f mirror_key
+ssh-keygen -t ed25519 -C "openrecon mirror" -N "" -f mirror_key
 ```
 
 The key must have no passphrase: the runner cannot answer a prompt.
@@ -69,7 +69,7 @@ Then delete the local copies.
 
    jobs:
      mirror:
-       uses: Holo-Org/.github/.github/workflows/mirror.yml@main
+       uses: OpenRecon/.github/.github/workflows/mirror.yml@main
        with:
          destination: ${{ vars.MIRROR_URL }}
        secrets: inherit

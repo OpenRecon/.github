@@ -26,6 +26,6 @@ jobs:
           private-key: ${{ secrets.PLANNING_APP_PRIVATE_KEY }}
 
       - name: Check the planning
-        uses: Holo-Org/.github/actions/planning-lint@main
+        uses: OpenRecon/.github/actions/planning-lint@main
         with:
           token: ${{ steps.token.outputs.token }}

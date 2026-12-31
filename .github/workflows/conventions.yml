@@ -6,4 +6,10 @@ on:
 
 jobs:
   lint:
+    # A called workflow can only narrow the token it is given, and the default
+    # token is read-only, so the caller grants what the lint needs.
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: write
     uses: ./.github/workflows/lint-pr.yml

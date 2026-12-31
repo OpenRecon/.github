@@ -48,7 +48,7 @@ jobs:
           private-key: ${{ secrets.MERGE_APP_PRIVATE_KEY }}
 
       - name: Merge
-        uses: Holo-Org/.github/actions/merge@main
+        uses: OpenRecon/.github/actions/merge@main
         with:
           token: ${{ steps.token.outputs.token }}
           pull-request: ${{ inputs.pull-request != '' && inputs.pull-request || github.event.issue.number }}

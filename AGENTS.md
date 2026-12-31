@@ -1,7 +1,7 @@
-# Holo-Org/.github
+# OpenRecon/.github
 
 Shared GitHub Actions workflows, templates and planning conventions for the
-`Holo-Org` organisation. Consuming repositories track `@main`, so anything
+`OpenRecon` organisation. Consuming repositories track `@main`, so anything
 merged here reaches the whole organisation immediately.
 
 ## Before you change anything
@@ -23,7 +23,7 @@ nix shell nixpkgs#shellcheck nixpkgs#shfmt -c sh -c 'shellcheck -s bash actions/
 
 This repository has no `.git` directory: it is a non-colocated Jujutsu
 repository. Use `jj`, and give `gh` the repository explicitly with
-`--repo Holo-Org/.github` or `GH_REPO`, since it cannot infer one.
+`--repo OpenRecon/.github` or `GH_REPO`, since it cannot infer one.
 
 ## Agent skills
 
