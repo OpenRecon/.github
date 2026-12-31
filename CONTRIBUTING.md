@@ -14,10 +14,8 @@ from what you are reporting, not from how urgent it feels:
 
 | You are reporting | Type |
 |---|---|
-| Something is broken | Bug |
-| It works but should be better: faster, cleaner, more compatible, better tested | Improvement |
-| You cannot build, install or package the project | Build |
-| The documentation is wrong, missing or unclear | Documentation |
+| Something is broken, including the build, the install or wrong documentation | Bug |
+| Something new, or something that works but should be better: faster, cleaner, more compatible, better tested or better documented | Feature |
 | You do not understand something, or a decision needs settling | Question |
 
 The forms in the New issue menu set the type for you, so use them instead of a

@@ -4,8 +4,8 @@ Everything is tracked on GitHub: issues, their types and fields, milestones, and
 one project board per project.
 
 The model has two halves, and most confusion about it comes from mixing them.
-The inbox is what people report: a `Bug`, an `Improvement`, a `Build` problem, a
-`Documentation` gap, a `Question`. Anybody opens these, they describe a request,
+The inbox is what people report: a `Bug`, a `Feature` request, a `Question`.
+Anybody opens these, they describe a request,
 and they are never scheduled directly. The schedule is `Agile`: the maintainers'
 own tasks, the things that go on a board, carry dates and get worked on. Those
 describe work.
@@ -21,13 +21,14 @@ them per type, so you only ever see the fields that apply.
 
 | Type | Means | Fields it carries |
 |---|---|---|
-| Bug | Something is broken | `Kind`, `Origin` |
-| Improvement | Works, but should be better | `Category` |
-| Build | Cannot build, install or package | |
-| Documentation | Docs wrong, missing or unclear | |
+| Bug | Something is broken, including the build, the install or the docs | |
+| Feature | A request: something new, or something that works but should be better | |
 | Question | Something is unclear, or a decision needs settling | `Wayfinder` |
-| Extra Deliverable | Scope nobody asked for, offered anyway | |
 | Agile | A unit of the maintainers' own planned work | `Priority`, `Effort`, `Target date`, `Hierarchy` |
+
+`Task` is GitHub's default type and is not used: planned work is an `Agile`
+issue whose `Hierarchy` is `Task`. The `Feature` type is likewise unrelated to
+the `Feature` level, which is also an `Agile` issue.
 
 ## From a report to work
 
@@ -37,12 +38,12 @@ A reported issue is a request, and it stays one. When you decide to act on it:
 2. Make them sub-issues of the report.
 3. Schedule them: priority, effort, a target date, a milestone.
 
-The report closes when its last child closes. Nothing is retyped, so a `Bug`
-keeps its `Kind` and `Origin`, the reporter's thread stays where the outcome is
-discussed, and the rule that a pull request closes at most one issue stays true.
+The report closes when its last child closes. Nothing is retyped, so the
+reporter's thread stays where the outcome is discussed, and the rule that a pull
+request closes at most one issue stays true.
 The pull request closes the `Agile` task, not the report.
 
-This is also why `Bug` and `Improvement` carry no dates. They are not
+This is also why `Bug` and `Feature` carry no dates. They are not
 schedulable, by design. If you catch yourself wanting a target date on a `Bug`,
 what you want is an `Agile` child.
 
@@ -118,7 +119,8 @@ is a plan, the label is what causes a release.
 
 ### Effort
 
-Relative size, `XS` to `XL`, for spotting the items that need breaking down.
+Relative size, `Low`, `Medium` or `High`, for spotting the items that need
+breaking down.
 
 ## Questions and Wayfinder
 
@@ -142,7 +144,8 @@ nothing else.
 
 ## The project board
 
-One board per project, created from the organisation's project template.
+One board per project. The organisation has no project template, so a new
+board is set up by hand, with the `Status` options below.
 
 Its fields split along one line: what a person decides lives on the issue, what
 the automation observes lives on the board. So `Priority`, `Effort`,

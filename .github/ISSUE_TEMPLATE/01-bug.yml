@@ -1,5 +1,5 @@
 name: Bug
-description: Something is broken.
+description: Something is broken, including the build, the install or the docs.
 type: Bug
 labels: ["acting: maintainer"]
 body:
@@ -27,8 +27,7 @@ body:
     attributes:
       label: Did this work before?
       description: >-
-        This sets the issue's Origin field, which decides whether anyone goes
-        looking for what broke it.
+        It decides whether anyone goes looking for what broke it.
       options:
         - It used to work and broke
         - It never worked as far as I know
