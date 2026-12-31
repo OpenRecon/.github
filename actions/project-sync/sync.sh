@@ -42,8 +42,8 @@ printf 'board: project #%s\n' "$project"
 
 board=$(q "{ organization(login:\"$owner\"){ projectV2(number:$project){ id
     status: field(name:\"Status\"){ ... on ProjectV2SingleSelectField { id options{ id name } } }
-    started: field(name:\"Start date\"){ ... on ProjectV2FieldCommon { id } }
-    ended: field(name:\"End date\"){ ... on ProjectV2FieldCommon { id } } } } }")
+    started: field(name:\"Started\"){ ... on ProjectV2FieldCommon { id } }
+    ended: field(name:\"Ended\"){ ... on ProjectV2FieldCommon { id } } } } }")
 project_id=$(jq -r '.data.organization.projectV2.id' <<<"$board")
 status_field=$(jq -r '.data.organization.projectV2.status.id' <<<"$board")
 start_field=$(jq -r '.data.organization.projectV2.started.id // ""' <<<"$board")
@@ -152,13 +152,13 @@ if [ "$have_hierarchy" = 0 ]; then
 	fi
 fi
 
-# Start date and End date are the project's own fields, not the issue's: they
-# record what the automation observed rather than anything a person decides, so
-# they live with Status. The Roadmap view shows what was planned, the Timeline
-# what happened.
+# Started and Ended are the project's own fields, not the issue's: they record
+# what the automation observed rather than anything a person decides, so they
+# live with Status. The issue's Start date and Target date are what was planned,
+# and are never written here.
 dates=$(q "{ node(id:\"$item_id\"){ ... on ProjectV2Item {
-    started: fieldValueByName(name:\"Start date\"){ ... on ProjectV2ItemFieldDateValue { date } }
-    ended: fieldValueByName(name:\"End date\"){ ... on ProjectV2ItemFieldDateValue { date } } } } }")
+    started: fieldValueByName(name:\"Started\"){ ... on ProjectV2ItemFieldDateValue { date } }
+    ended: fieldValueByName(name:\"Ended\"){ ... on ProjectV2ItemFieldDateValue { date } } } } }")
 have_start=$(jq -r 'if .data.node.started.date then 1 else 0 end' <<<"$dates")
 have_end=$(jq -r 'if .data.node.ended.date then 1 else 0 end' <<<"$dates")
 
@@ -176,8 +176,8 @@ stamp() {
 
 while IFS= read -r which; do
 	case "$which" in
-	start) stamp "$start_field" 'Start date' ;;
-	end) stamp "$end_field" 'End date' ;;
+	start) stamp "$start_field" 'Started' ;;
+	end) stamp "$end_field" 'Ended' ;;
 	esac
 done <<<"$(dates_to_set "$want" "$have_start" "$have_end")"
 

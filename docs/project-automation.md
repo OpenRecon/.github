@@ -42,6 +42,11 @@ Fields are resolved by name at run time, not by stored id, because every project
 created from the template gets its own. A renamed or missing field fails the job
 instead of writing to the wrong one.
 
+So a board needs, by these exact names, a `Status` field holding every option
+the table in [planning.md](planning.md) lists, the pull request ones included,
+and two date fields, `Started` and `Ended`. A missing `Status` option fails the
+job; a missing date field is only a warning.
+
 ## What the sync does
 
 On an issue being opened, edited, labelled, assigned, closed or reopened:
@@ -55,10 +60,11 @@ On an issue being opened, edited, labelled, assigned, closed or reopened:
   [planning.md](planning.md) is the whole rule.
 - `acting:`: `acting: maintainer` added when none is present, all of them
   removed when the issue closes, two of them reported and not guessed at.
-- `Start date` the first time it reaches `In Progress`, `End date` the first
-  time it closes. Both are the project's own fields and not the issue's, since
-  they record what the automation observed. Closing something that never started
-  leaves the start empty instead of inventing one on the closing day.
+- `Started` the first time it reaches `In Progress`, `Ended` the first time it
+  closes. Both are the project's own date fields and not the issue's, since they
+  record what the automation observed; the issue's `Start date` is the planned
+  one and is left alone. Closing something that never started leaves `Started`
+  empty instead of inventing one on the closing day.
 
 On a pull request: added always, with `Status` from the event. `Created` while a
 draft, `In Review` once ready, `Changes Requested`, `Waiting Merge` on approval,
